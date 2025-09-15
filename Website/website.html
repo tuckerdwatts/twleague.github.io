@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clubhousey — Home (Demo)</title>
+  <meta name="description" content="Demo homepage styled like Clubhousey — interactive tiles, nav, and responsive layout." />
+  <style>
+    /* --- Reset / Base --- */
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --muted:#9aa7bf;
+      --accent:#7c5cff; /* purple-ish */
+      --accent-2:#00c2a8; /* teal */
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius:14px;
+      --max-width:1100px;
+      --gap:18px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg), #04101a 140%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:28px 20px;
+      display:flex;
+      justify-content:center;
+      font-size:15px;
+    }
+
+    /* --- Shell --- */
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+    }
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:22px;
+    }
+
+    .brand{
+      display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;
+    }
+    .logo{
+      width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#04101a;font-size:18px;box-shadow:0 6px 18px rgba(124,92,255,0.14);
+    }
+    .brand h1{font-size:18px;margin:0}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav{
+      display:flex;gap:12px;align-items:center;
+    }
+    .nav-link{
+      color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;
+    }
+    .nav-link:hover{background:var(--glass);color:#fff}
+    .cta{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:8px 12px;border-radius:10px;color:#04101a;font-weight:700;text-decoration:none;
+    }
+
+    /* --- Hero --- */
+    .hero{display:flex;gap:18px;align-items:center;margin-bottom:20px}
+    .hero-left{flex:1}
+    .hero-right{width:260px}
+    .hero-card{background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.02));padding:20px;border-radius:16px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .hero h2{margin:0 0 8px 0;font-size:20px}
+    .hero p{margin:0;color:var(--muted)}
+
+    /* --- Tiles grid --- */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:var(--gap);
+      margin-top:18px;
+    }
+    .tile{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:18px;border-radius:var(--radius);cursor:pointer;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.03);
+      transition:transform .18s ease, box-shadow .18s ease;
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .tile:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(3,8,22,0.6)}
+    .tile .title{font-weight:700;font-size:16px}
+    .tile .subtitle{font-size:13px;color:var(--muted)}
+
+    .tile .badge{
+      position:absolute;right:14px;top:14px;background:rgba(0,0,0,0.35);padding:6px 10px;border-radius:999px;font-weight:700;color:var(--accent);
+    }
+
+    /* small stat row inside tile */
+    .stats{display:flex;gap:12px;align-items:center}
+    .stat{background:var(--glass);padding:8px;border-radius:10px;min-width:72px;text-align:center}
+    .stat .num{font-weight:800}
+    .stat .label{font-size:12px;color:var(--muted)}
+
+    /* footer */
+    footer{margin-top:28px;padding:18px;border-radius:12px;background:var(--glass-2);color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* responsive tweak */
+    @media (max-width:720px){
+      .hero{flex-direction:column}
+      .hero-right{width:100%}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#" onclick="navigate('/')" aria-label="Clubhousey Home">
+        <div class="logo">TW</div>
+        <div>
+          <h1>TW League</h1>
+          <p>Fantasy Football Dashboard</p>
+        </div>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <a class="nav-link" href="#" onclick="navigate('/home')">home</a>
+        <a class="nav-link" href="#" onclick="navigate('/cup')">cup</a>
+        <a class="nav-link" href="#" onclick="navigate('/champs')">champs</a>
+        <a class="nav-link" href="#" onclick="navigate('/stats')">stats</a>
+        <a class="nav-link" href="#" onclick="navigate('/records')">records</a>
+        <a class="nav-link" href="#" onclick="navigate('/rivals')">rivals</a>
+        <a class="nav-link" href="#" onclick="navigate('/teams')">teams</a>
+        <a class="cta" href="#" onclick="navigate('/signup')">Demo Signup</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-card">
+          <h2>Welcome to Clubhousey</h2>
+          <p>Quick glance at rankings, reigning champs, season stats and historical records. Click any tile to explore details.</p>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-card" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong>Cup Rankings</strong>
+            <a class="nav-link" href="#" onclick="navigate('/cup')">explore</a>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="font-weight:800">1 &nbsp; S Zimmerman &nbsp; <span style="color:var(--muted);font-weight:600">1,766</span></div>
+            <div style="font-weight:700;color:var(--muted)">2 &nbsp; B Rabe &nbsp; <span style="color:var(--muted);font-weight:600">1,517</span></div>
+            <div style="font-weight:700;color:var(--muted)">3 &nbsp; A Walker &nbsp; <span style="color:var(--muted);font-weight:600">1,340</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tiles -->
+    <section>
+      <div class="grid" role="list">
+
+        <div class="tile" role="listitem" tabindex="0" onclick="navigate('/champs')" onkeypress="if(event.key==='Enter')navigate('/champs')">
+          <div class="badge">Champion</div>
+          <div class="title">Reigning Champs</div>
+          <div class="subtitle">Brian Rabe — 9-2</div>
+          <div class="stats">
+            <div class="stat"><div class="num">1</div><div class="label">Rank</div></div>
+            <div class="stat"><div class="num">9-2</div><div class="label">Record</div></div>
+          </div>
+        </div>
+
+        <div class="tile" tabindex="0" onclick="navigate('/stats')" onkeypress="if(event.key==='Enter')navigate('/stats')">
+          <div class="title">Stats</div>
+          <div class="subtitle">Luckiest / Unluckiest / Top performances</div>
+          <div class="stats">
+            <div class="stat"><div class="num">+18</div><div class="label">Luckiest</div></div>
+            <div class="stat"><div class="num">-44</div><div class="label">Unluckiest</div></div>
+          </div>
+        </div>
+
+        <div class="tile" tabindex="0" onclick="navigate('/records')" onkeypress="if(event.key==='Enter')navigate('/records')">
+          <div class="title">Records</div>
+          <div class="subtitle">Longest streaks, most points in a game</div>
+          <div class="stats">
+            <div class="stat"><div class="num">13</div><div class="label">Longest Loss</div></div>
+            <div class="stat"><div class="num">204</div><div class="label">Top Game</div></div>
+          </div>
+        </div>
+
+        <div class="tile" tabindex="0" onclick="navigate('/rivals')" onkeypress="if(event.key==='Enter')navigate('/rivals')">
+          <div class="title">Rivalries</div>
+          <div class="subtitle">Most lopsided, head-to-head</div>
+          <div class="stats">
+            <div class="stat"><div class="num">13</div><div class="label">Meetings</div></div>
+            <div class="stat"><div class="num">13-2</div><div class="label">Record</div></div>
+          </div>
+        </div>
+
+        <div class="tile" tabindex="0" onclick="navigate('/teams')" onkeypress="if(event.key==='Enter')navigate('/teams')">
+          <div class="title">Teams</div>
+          <div class="subtitle">All teams, seasons, rosters</div>
+        </div>
+
+        <div class="tile" tabindex="0" onclick="navigate('/cup')" onkeypress="if(event.key==='Enter')navigate('/cup')">
+          <div class="title">Cup</div>
+          <div class="subtitle">Cup best & worst seasons</div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2025 Clubhousey — HBM Ventures, LLC</div>
+      <div style="display:flex;gap:12px">
+        <a class="nav-link" href="#" onclick="navigate('/about')">About</a>
+        <a class="nav-link" href="#" onclick="navigate('/contact')">Contact</a>
+        <a class="nav-link" href="#" onclick="navigate('/privacy')">Privacy</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Simple client-side router stub — replace with your own routing or link logic.
+    const routes = {
+      '/': '#home',
+      '/home': '#home',
+      '/cup': 'https://clubhousey.com/demo/history/cup',
+      '/champs': 'https://clubhousey.com/demo/history/champs',
+      '/stats': 'https://clubhousey.com/demo/history/stats',
+      '/records': 'https://clubhousey.com/demo/history/records',
+      '/rivals': 'https://clubhousey.com/demo/history/rivals',
+      '/teams': 'https://clubhousey.com/demo/history/teams',
+      '/signup': 'https://clubhousey.com/login?tab=signup',
+      '/about': 'https://clubhousey.com/about',
+      '/contact': 'https://clubhousey.com/contact',
+      '/privacy': 'https://clubhousey.com/privacy'
+    };
+
+    function navigate(path){
+      const dest = routes[path] || path;
+      // If it's an external URL, open in new tab. For demo, keep same tab for internal anchors.
+      if(dest.startsWith('http')){
+        window.open(dest, '_blank');
+      } else {
+        // For a real SPA you'd pushState and render content. We'll just log for now.
+        console.log('Navigate to', dest);
+        // show a subtle feedback
+        flashToast('Navigating: ' + path);
+      }
+    }
+
+    function flashToast(msg){
+      const t = document.createElement('div');
+      t.textContent = msg;
+      Object.assign(t.style,{position:'fixed',left:'50%',transform:'translateX(-50%)',bottom:'28px',background:'rgba(0,0,0,0.6)',padding:'10px 16px',borderRadius:'10px',color:'#fff',zIndex:9999});
+      document.body.appendChild(t);
+      setTimeout(()=>{t.style.opacity='0';t.addEventListener('transitionend',()=>t.remove())},900);
+    }
+
+    // keyboard accessibility: allow Enter to trigger click when tile is focused
+    document.querySelectorAll('.tile').forEach(t=>{
+      t.addEventListener('keydown', e=>{
+        if(e.key==='Enter') t.click();
+      });
+    });
+  </script>
+</body>
+</html>
